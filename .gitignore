@@ -16,3 +16,4 @@ model.pkl
 artifacts/
 *.log
 *.tmp
+models/

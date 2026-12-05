@@ -1,0 +1,18 @@
+# Окружения и кэш Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+
+# Артефакты и временные файлы
+model.pkl
+artifacts/
+*.log
+*.tmp

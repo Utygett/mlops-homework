@@ -102,3 +102,17 @@ jupyter lab
 Запуск с 31 листом оказался лучше по всем трём метрикам (MAE 89.66, RMSE 338.78, R² 0.258), поэтому для сервиса остаётся базовая конфигурация.
 
 Хранилище локальное (`artifacts/mlflow`, SQLite), сервер и UI не нужны. Перед запуском нужен `.env` и `pip install -r requirements.txt`.
+
+### Тесты
+
+Тесты лежат в `tests/` и не требуют S3, Docker и полного обучения: данные генерируются в `tests/conftest.py`, клиент S3 подменяется, а API проверяется через FastAPI `TestClient` с моделью, обученной на 60 строках.
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pytest -v
+```
+
+- `test_data.py` — чтение CSV из подменённого S3 и разбиение по `listing_id`.
+- `test_pipeline.py` — заполнение пропусков, число предсказаний, неизвестная категория.
+- `test_artifact.py` — сохранение и загрузка Pipeline с совпадением предсказаний.
+- `test_api.py` — `GET /health` и `POST /predict`, включая ошибки валидации.

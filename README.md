@@ -116,3 +116,7 @@ python -m pytest -v
 - `test_pipeline.py` — заполнение пропусков, число предсказаний, неизвестная категория.
 - `test_artifact.py` — сохранение и загрузка Pipeline с совпадением предсказаний.
 - `test_api.py` — `GET /health` и `POST /predict`, включая ошибки валидации.
+
+### CI
+
+Workflow `.github/workflows/tests.yml` запускается на каждый `push` и `pull_request`. Он ставит Python 3.10, зависимости из `requirements-dev.txt` и выполняет `python -m pytest -v`.

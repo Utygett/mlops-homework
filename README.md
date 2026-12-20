@@ -94,3 +94,11 @@ jupyter lab
 ```
 
 Перед запуском создайте `.env` (см. раздел «Настройка»). Откройте `notebooks/01_training.ipynb` и `notebooks/02_pipeline.ipynb` и выполните ячейки последовательно с ядром `mlops-hw`.
+
+### MLflow
+
+`notebooks/03_mlflow.ipynb` подключает MLflow к обучению Pipeline из `train/train.py`. Ноутбук делает два запуска с `max_leaf_nodes=31` и `max_leaf_nodes=15`. В каждом запуске логируются гиперпараметры, метрики MAE, RMSE и R² на тестовой выборке и Pipeline как артефакт. Результаты сравниваются через `mlflow.search_runs()` в последних ячейках.
+
+Запуск с 31 листом оказался лучше по всем трём метрикам (MAE 89.66, RMSE 338.78, R² 0.258), поэтому для сервиса остаётся базовая конфигурация.
+
+Хранилище локальное (`artifacts/mlflow`, SQLite), сервер и UI не нужны. Перед запуском нужен `.env` и `pip install -r requirements.txt`.

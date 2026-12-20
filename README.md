@@ -120,3 +120,14 @@ python -m pytest -v
 ### CI
 
 Workflow `.github/workflows/tests.yml` запускается на каждый `push` и `pull_request`. Он ставит Python 3.10, зависимости из `requirements-dev.txt` и выполняет `python -m pytest -v`.
+
+### Streamlit
+
+`app.py` анализирует результаты инференса: сравнивает прогнозы базовой и новой выборок. Показывает число объектов, средний и медианный прогноз, таблицу статистик, KS-статистику и p-value, долю объектов по диапазонам, квантили и средний прогноз по типу жилья. Истинные цены не нужны.
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+Готовые CSV лежат в `predictions/`. Свои файлы со столбцом `prediction` можно загрузить в боковой панели. Пересоздать CSV из S3 (нужен `.env`): `python make_predictions.py`. Базовая выборка — предпоследний снимок `snapshot_date`, новая — последний, Pipeline обучается на более ранних снимках.
